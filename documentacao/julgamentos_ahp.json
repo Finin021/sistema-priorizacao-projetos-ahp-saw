@@ -1,0 +1,18 @@
+{
+  "julgador": "Autor (cenário experimental, sem consulta a especialista)",
+  "escala": "Saaty 1-9. Valor v em (A,B) = A é v vezes mais importante que B para a NECESSIDADE DE ATENÇÃO.",
+  "ordem_criterios": ["C1","C2","C3","C4","C5"],
+  "comparacoes": [
+    ["C1","C2",2,"Complexidade abrange escopo, integração e incerteza; afeta todas as fases."],
+    ["C1","C3",2,"Complexidade é causa estrutural; incidentes são consequência observada."],
+    ["C1","C4",3,"Mesmo com recursos, projeto muito complexo exige mais controle."],
+    ["C1","C5",4,"Fornecedores são fator pontual; complexidade é transversal."],
+    ["C2","C3",1,"Pressão atual e histórico têm importância comparável."],
+    ["C2","C4",2,"Pressão de prazo expõe diretamente a atrasos."],
+    ["C2","C5",3,"Impacto do prazo é mais amplo que o de fornecedores."],
+    ["C3","C4",2,"Histórico indica padrão de problemas já ocorridos."],
+    ["C3","C5",3,"Incidentes registrados têm evidência mais direta que a confiabilidade de terceiros."],
+    ["C4","C5",2,"Recursos próprios têm maior efeito na execução que fornecedores."]
+  ],
+  "limitacao": "Julgamentos subjetivos do autor; devem ser substituídos/validados por gestor ou especialista."
+}
