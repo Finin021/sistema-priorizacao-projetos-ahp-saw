@@ -168,31 +168,23 @@ O critério C1 tem peso de 37,6% e responde por cerca de 47,7% da variação da 
 
 **Pesos (AHP):** autovetor principal da matriz de comparação *A*, com os pesos somando 1.
 
-```math
-A\,w = \lambda_{\max}\,w, \qquad \sum_{i=1}^{n} w_i = 1
-```
+$$A\,w = \lambda_{\max}\,w, \qquad \sum_{i=1}^{n} w_i = 1$$
 
-```math
-CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI} \qquad (RI = 1{,}12 \text{ para } n = 5)
-```
+$$CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI} \qquad (RI = 1{,}12 \text{ para } n = 5)$$
 
 **Normalização:** nos critérios em que maior valor significa mais risco (C1, C2 e C3) e nos critérios em que menor valor significa mais risco (C4 e C5), respectivamente:
 
-```math
-r_{ij} = \frac{x_{ij}}{\max_j(x_{ij})} \qquad\qquad r_{ij} = \frac{\min_j(x_{ij})}{x_{ij}}
-```
+$$r_{ij} = \frac{x_{ij}}{\max_j(x_{ij})} \qquad\qquad r_{ij} = \frac{\min_j(x_{ij})}{x_{ij}}$$
 
 **Pontuação (SAW):**
 
-```math
-S_j = \sum_{i=1}^{n} w_i \cdot r_{ij}
-```
+$$S_j = \sum_{i=1}^{n} w_i \cdot r_{ij}$$
 
 Os projetos são ordenados da maior para a menor pontuação e, em caso de empate, pelo identificador.
 
 ### Julgamentos do AHP
 
-Os julgamentos foram feitos pelo autor, em caráter experimental e sem consulta a especialistas. Cada um está justificado em <a href="documentacao/julgamentos_ahp.json"><code>documentacao/julgamentos_ahp.json</code></a>. Para testar outros pesos, edite esse arquivo e execute o programa novamente. Se o CR passar de 0,10, a execução é interrompida.
+Os julgamentos foram feitos pelo autor, em caráter experimental e sem consulta a especialistas. Cada um está justificado em [`documentacao/julgamentos_ahp.json`](documentacao/julgamentos_ahp.json). Para testar outros pesos, edite esse arquivo e execute o programa novamente. Se o CR passar de 0,10, a execução é interrompida.
 
 ## Banco de dados
 
@@ -274,7 +266,7 @@ O banco guarda a execução principal. Os resultados da sensibilidade e dos cen�
 <details>
 <summary><b>Consultas SQL de exemplo</b></summary>
 
-```sql
+~~~sql
 -- 10 primeiros da última execução
 SELECT ranking, project_id, pontuacao
 FROM resultados
@@ -292,7 +284,7 @@ ORDER BY p.peso DESC;
 -- Consistência de cada execução
 SELECT id, data_hora, n_projetos, lambda_max, ci, cr, consistente
 FROM execucoes;
-```
+~~~
 
 Para abrir o banco, use o **DB Browser for SQLite** ou a extensão *SQLite Viewer* do VS Code.
 
@@ -302,7 +294,7 @@ Para abrir o banco, use o **DB Browser for SQLite** ou a extensão *SQLite Viewe
 
 Requisitos: Python 3.10 ou superior.
 
-```bash
+~~~bash
 # 1. Clonar o repositório
 git clone https://github.com/Finin021/sistema-priorizacao-projetos-ahp-saw.git
 cd sistema-priorizacao-projetos-ahp-saw
@@ -317,7 +309,7 @@ pip install -r requirements.txt
 
 # 4. Executar
 python src/main.py
-```
+~~~
 
 O programa lê `dados/project_risk_raw_dataset.csv` e grava tudo em `resultados/`:
 
@@ -329,7 +321,7 @@ O programa lê `dados/project_risk_raw_dataset.csv` e grava tudo em `resultados/
 </thead>
 <tbody>
 <tr><td><code>ranking_saw.csv</code></td><td>Ranking completo dos 4.000 projetos</td></tr>
-<tr><td><code>resultados.xlsx</code></td><td>Matriz AHP, pesos, estatísticas, cenários e influência efetiva</td></tr>
+<tr><td><code>resultados.xlsx</code></td><td>Matriz AHP, pesos, estatísticas, cenários de pesos, cenários controlados, sensibilidade, <code>Risk_Level</code> e influência efetiva</td></tr>
 <tr><td><code>priorizacao.db</code></td><td>Banco SQLite com as execuções</td></tr>
 <tr><td><code>*.png</code></td><td>Gráficos</td></tr>
 <tr><td><code>execucao.log</code></td><td>Registro da execução e dos testes</td></tr>
@@ -345,7 +337,7 @@ Cada execução adiciona um registro ao banco. Para começar do zero, apague `re
 <details>
 <summary><b>Estrutura do repositório</b></summary>
 
-```text
+~~~text
 sistema-priorizacao-projetos-ahp-saw/
 ├── README.md
 ├── requirements.txt
@@ -374,7 +366,7 @@ sistema-priorizacao-projetos-ahp-saw/
     ├── top20_contribuicoes.png
     ├── distribuicao_pontuacao.png
     └── execucao.log
-```
+~~~
 
 </details>
 
@@ -462,12 +454,12 @@ O modelo é avaliado em cinco frentes, e todas rodam a cada execução.
 
 ## Dados e licença
 
-- **Base:** *Project management Risk Raw*, de Tarek Adam, no <a href="https://www.kaggle.com/datasets/ka66ledata/project-management-risk-raw">Kaggle</a>.
-- **Licença dos dados:** <a href="https://cdla.dev/permissive-1-0/">CDLA-Permissive-1.0</a>.
+- **Base:** *Project management Risk Raw*, de Tarek Adam, no [Kaggle](https://www.kaggle.com/datasets/ka66ledata/project-management-risk-raw).
+- **Licença dos dados:** [CDLA-Permissive-1.0](https://cdla.dev/permissive-1-0/).
 - `dados/project_risk_raw_dataset.csv` é a cópia original, sem alterações.
 - `dados/dados_preparados.csv` é um arquivo **derivado**, gerado pelo programa, com o `Project_ID` e as cinco colunas dos critérios.
 
-Mais detalhes em <a href="dados/FONTE_DOS_DADOS.md"><code>dados/FONTE_DOS_DADOS.md</code></a>.
+Mais detalhes em [`dados/FONTE_DOS_DADOS.md`](dados/FONTE_DOS_DADOS.md).
 
 <details>
 <summary><b>Referências</b></summary>
@@ -486,15 +478,15 @@ Mais detalhes em <a href="dados/FONTE_DOS_DADOS.md"><code>dados/FONTE_DOS_DADOS.
 
 ## Como citar
 
-```text
+~~~text
 PINTO, Victor Guilherme Moreira. Sistema de Apoio à Decisão para Priorização de
 Projetos baseado nos Métodos AHP e SAW: código-fonte. [S. l.]: GitHub, 2026.
 Disponível em: https://github.com/Finin021/sistema-priorizacao-projetos-ahp-saw.
-```
+~~~
 
 ## Uso de inteligência artificial
 
-Durante a elaboração deste Trabalho de Conclusão de Curso, o autor utilizou as ferramentas de Inteligência Artificial Generativa Microsoft Copilot, *powered by GPT-5.6*, desenvolvido pela Microsoft, e Claude Sonnet 5.5, desenvolvido pela Anthropic, exclusivamente como instrumentos de apoio à estruturação do texto, à revisão da redação e ao desenvolvimento e à documentação do código-fonte. Todo o conteúdo gerado ou sugerido foi revisado, validado e editado pelo autor, que assume integral responsabilidade por ele.
+Durante a elaboração deste Trabalho de Conclusão de Curso, o autor utilizou as ferramentas de Inteligência Artificial Generativa Microsoft Copilot, da Microsoft, e Claude, da Anthropic, exclusivamente como instrumentos de apoio à estruturação do texto, à revisão da redação e ao desenvolvimento e à documentação do código-fonte. Todo o conteúdo gerado ou sugerido foi revisado, validado e editado pelo autor, que assume integral responsabilidade por ele.
 
 ---
 
