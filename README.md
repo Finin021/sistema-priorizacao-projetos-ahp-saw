@@ -406,11 +406,11 @@ O modelo é avaliado em cinco frentes, e todas rodam a cada execução.
 
 <table>
 <thead>
-<tr><th align="left">Medida</th><th align="center">Média</th><th align="center">Mínimo</th></tr>
+<tr><th align="left">Medida</th><th align="center">Média</th><th align="center">Mínimo</th><th align="center">Máximo</th></tr>
 </thead>
 <tbody>
-<tr><td>Correlação de Spearman com o ranking base</td><td align="center">0,9966</td><td align="center">0,9864</td></tr>
-<tr><td>Projetos do top 100 mantidos</td><td align="center">90,4%</td><td align="center">81%</td></tr>
+<tr><td>Correlação de Spearman com o ranking base</td><td align="center">0,9966</td><td align="center">0,9864</td><td align="center">0,9998</td></tr>
+<tr><td>Projetos do top 100 mantidos</td><td align="center">90,4%</td><td align="center">81%</td><td align="center">99%</td></tr>
 </tbody>
 </table>
 
@@ -440,7 +440,23 @@ O modelo é avaliado em cinco frentes, e todas rodam a cada execução.
 
 <br>
 
-**5. Comparação exploratória.** A pontuação é comparada ao campo `Risk_Level` da base (Spearman de aproximadamente 0,33). Como a origem desse campo é desconhecida, a comparação é **exploratória e não constitui validação definitiva**.
+**5. Comparação exploratória.** A pontuação é comparada ao campo `Risk_Level` da base (Spearman de 0,328). Como a origem desse campo é desconhecida, a comparação é **exploratória e não constitui validação definitiva**.
+
+<div align="center">
+
+<table>
+<thead>
+<tr><th align="left">Risk_Level</th><th align="center">Projetos</th><th align="center">Pontuação média</th></tr>
+</thead>
+<tbody>
+<tr><td>Low</td><td align="center">806</td><td align="center">0,3270</td></tr>
+<tr><td>Medium</td><td align="center">1.396</td><td align="center">0,3496</td></tr>
+<tr><td>High</td><td align="center">1.036</td><td align="center">0,3744</td></tr>
+<tr><td>Critical</td><td align="center">762</td><td align="center">0,4218</td></tr>
+</tbody>
+</table>
+
+</div>
 
 ## Limitações
 
@@ -473,6 +489,8 @@ Mais detalhes em [`dados/FONTE_DOS_DADOS.md`](dados/FONTE_DOS_DADOS.md).
 - TRIANTAPHYLLOU, Evangelos. *Multi-criteria decision making methods: a comparative study*. Dordrecht: Kluwer Academic Publishers, 2000. (Applied Optimization, v. 44).
 - TRIANTAPHYLLOU, Evangelos; SÁNCHEZ, Alfonso. A sensitivity analysis approach for some deterministic multi-criteria decision-making methods. *Decision Sciences*, v. 28, n. 1, p. 151-194, 1997.
 - VARGAS, Ricardo Viana. Using the Analytic Hierarchy Process (AHP) to Select and Prioritize Projects in a Portfolio. In: PMI Global Congress, 2010. Disponível em: https://www.pmi.org/learning/library/analytic-hierarchy-process-prioritize-projects-6608.
+
+A lista completa e atualizada está no trabalho de conclusão de curso.
 
 </details>
 
